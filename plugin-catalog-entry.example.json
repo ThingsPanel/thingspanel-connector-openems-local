@@ -1,0 +1,38 @@
+{
+  "id": "openems-local",
+  "version": "1.0.0",
+  "kind": "service",
+  "description": "OpenEMS/FENECON local REST channel collection (read-only)",
+  "image_id": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "image_platform": "linux/arm64",
+  "entrypoint": "/app",
+  "args": [],
+  "env": [
+    "CONNECTOR_SERVICE_IDENTIFIER=openems-local",
+    "CONNECTOR_INSTANCE_ID=openems-local-1",
+    "THINGSPANEL_BACKEND_URL=http://backend:9999",
+    "TP_MQTT_BROKER=tcp://mosquitto:1883",
+    "OPENEMS_ALLOWED_CIDRS=192.0.2.10/32"
+  ],
+  "health": {
+    "port": 9001,
+    "path": "/health"
+  },
+  "platform": {
+    "binding": "none",
+    "service_identifier": "openems-local",
+    "http_port": 9001,
+    "service_plugin": {
+      "name": "openems-local",
+      "service_type": 2,
+      "description": "OpenEMS/FENECON local REST channel collection (read-only)",
+      "config": {
+        "sub_topic_prefix": "plugin/openems-local/",
+        "http_address": "{alias}:{http_port}"
+      }
+    }
+  },
+  "identity": {
+    "token_env": "TP_PLUGIN_RUNTIME_TOKEN"
+  }
+}

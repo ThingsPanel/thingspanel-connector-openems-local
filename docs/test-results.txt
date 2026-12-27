@@ -1,0 +1,21 @@
+2026-12-28 CST; Go test evidence
+=== RUN   TestLocalMQTTBroker
+--- PASS: TestLocalMQTTBroker (0.11s)
+=== RUN   TestAllProfilesAndRequiredChannels
+--- PASS: TestAllProfilesAndRequiredChannels (0.01s)
+=== RUN   TestReadOnlyIdentityAndCredentialLifecycle
+2026/12/28 03:19:24 WARN upstream poll or mapping unavailable
+--- PASS: TestReadOnlyIdentityAndCredentialLifecycle (0.01s)
+=== RUN   TestSDKDiscoveryAndMockReconcile
+--- PASS: TestSDKDiscoveryAndMockReconcile (0.00s)
+=== RUN   TestURLAndEgressSecurity
+--- PASS: TestURLAndEgressSecurity (0.00s)
+=== RUN   TestReadOnlyCommandAndSchema
+--- PASS: TestReadOnlyCommandAndSchema (0.01s)
+=== RUN   TestRateBackoffAndCredentialIsolation
+--- PASS: TestRateBackoffAndCredentialIsolation (0.01s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-openems-local	0.519s
+?   	github.com/ThingsPanel/thingspanel-connector-openems-local/cmd/mock-service	[no test files]
+go test -race ./... PASS; go vet ./... PASS; go build ./... PASS
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 build PASS; linux/arm64 build PASS (not container image)

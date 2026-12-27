@@ -1,0 +1,28 @@
+{
+  "profile": "battery",
+  "voucher_without_password": {
+    "base_url": "http://192.0.2.10:8084",
+    "site_id": "example-site",
+    "profile": "battery",
+    "username": "x",
+    "interval_seconds": 30,
+    "timeout_seconds": 8
+  },
+  "telemetry": [
+    {
+      "key": "battery_power",
+      "unit": "W",
+      "name": "储能放电功率",
+      "data_type": "float",
+      "access_mode": "r"
+    },
+    {
+      "key": "battery_soc",
+      "unit": "%",
+      "name": "荷电状态",
+      "data_type": "float",
+      "access_mode": "r"
+    }
+  ],
+  "note": "插件内置只读逻辑字段预设；此文件为配置参考，不是独立设备模板或未经验证的导入文件。"
+}
