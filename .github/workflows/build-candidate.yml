@@ -5,7 +5,7 @@ permissions:
   contents: read
   packages: write
 concurrency:
-  group: openems-local-candidate-222bf1a
+  group: openems-local-candidate-97e51f0
   cancel-in-progress: false
 jobs:
   candidate:
@@ -14,9 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          # Exact source proven by P033 v1.4.10 CI 52160318389. Workflows only
-          # differ on the latest main; build the accepted source itself.
-          ref: 222bf1ac6eb4edf2617c6b2b58847e7e88a753f5
+          # License-ready source with unchanged functional code; previous functional source was proven by P033 v1.4.10 CI 52160318389. Workflows only
+          # differ on the latest main; build the exact first-party license-ready source itself; new exact-source CI runs independently.
+          ref: 97e51f07e9a2faa925c9386fde22712e28110b6f
           persist-credentials: false
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
         with:
@@ -36,7 +36,7 @@ jobs:
           context: .
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: ghcr.io/thingspanel/thingspanel-connector-openems-local:candidate-222bf1a
+          tags: ghcr.io/thingspanel/thingspanel-connector-openems-local:candidate-97e51f0
           provenance: false
           sbom: false
       - name: Verify actual registry manifest and capture digest
