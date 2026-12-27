@@ -60,4 +60,7 @@ curl -fsS --get http://127.0.0.1:19001/api/v1/plugin/device/list \
 
 `device-connector.yaml` 与 `plugin-catalog-entry.example.json` 是候选安装配置，镜像占位地址和 digest 不是正式发布。真实隔离环境使用官方签名 catalog、本地生成镜像 ID，运维设置目标 CIDR、受控 MQTT ACL。平台验收必须验证官方 v1.4.10 install -> enabled -> 发现 -> bind -> current/history -> online -> unbind，以及错误与恢复、认证和租户隔离。详见 [验收记录](docs/acceptance.md)。无物理 OpenEMS/FEMS 真机及固件验证，不能标为真机通过。
 
-依赖与溯源见 [source-dedup](docs/source-dedup.md)。继承 P001 的 Apache-2.0 代码许可证和 notices 保留；新增 P033 代码未在此额外赋予开源许可；SDK v1.1.0 精确版本许可由 SDK 权利人声明，已收录 PR #1 的 LICENSE_SCOPE 与原文许可证（PR 仍 open，未变更 tag），**不因免费策略推定许可证**。
+依赖与溯源见 [source-dedup](docs/source-dedup.md)。继承 P001 的 Apache-2.0 代码许可证和 notices 保留；新增 P033 第一方免费基础代码由权利人明确授予 Apache-2.0；SDK v1.1.0 精确版本许可由 SDK 权利人声明，已收录 PR #1 的 LICENSE_SCOPE 与原文许可证（PR 仍 open，未变更 tag），具体许可范围见 [LICENSE_SCOPE.md](LICENSE_SCOPE.md)，不推定第三方或收费功能的权利。
+
+### 许可证及验收记录
+第一方 Apache-2.0 授权见 [LICENSE_SCOPE.md](LICENSE_SCOPE.md)。此前官方 v1.4.10 Linux 合成设备平台验收：[52160318389](https://github.com/ThingsPanel/thingspanel-connector-openems-local/actions/runs/52160318389)，源提交 `222bf1ac6eb4edf2617c6b2b58847e7e88a753f5`；本次授权后镜像和平台需独立复核。物理设备和资源中心批准未完成。
