@@ -64,3 +64,6 @@ curl -fsS --get http://127.0.0.1:19001/api/v1/plugin/device/list \
 
 ### 许可证及验收记录
 第一方 Apache-2.0 授权见 [LICENSE_SCOPE.md](LICENSE_SCOPE.md)。此前官方 v1.4.10 Linux 合成设备平台验收：[52160318389](https://github.com/ThingsPanel/thingspanel-connector-openems-local/actions/runs/52160318389)，源提交 `222bf1ac6eb4edf2617c6b2b58847e7e88a753f5`；本次授权后镜像和平台需独立复核。物理设备和资源中心批准未完成。
+
+## 1.0.1 stock compatibility test-only candidate
+Approved 1.0.0 source 97e51f07e9a2faa925c9386fde22712e28110b6f; no functional Go source changes. Image runs UID:GID 65534:65534 for stock v1.4.10 archive metadata. Required operator-approved OPENEMS_ALLOWED_CIDRS has no fixed/default value; exact target network only, /0 rejected. Test branch only, no published marketplace listing, old image tag or production signing changed.
