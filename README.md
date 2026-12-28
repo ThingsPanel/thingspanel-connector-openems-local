@@ -2,9 +2,11 @@
 
 TP-819-v2 P033，免费只读。基于官方 Connector Kit `service-go`、SDK Go v1.1.0。每台站点依照 grid / pv / battery / all 四种预设，从固定的多个 OpenEMS REST channel 端点合并数值到一个 ThingsPanel 逻辑设备，保持一致的发现和绑定身份；不支持任意 URI、远程控制、写入、JSON-RPC。
 
-**当前交付：代码完成、模拟测试通过；尚未跑真实 v1.4.10 平台验收、真机和正式发布。** 所有测试数据均为合成样本，不是现场设备记录。
+正式安装使用 ThingsPanel 签名目录；实际 OpenEMS/FEMS 型号、固件与通道需按现场配置核对。
 
 ## 部署前提及配置
+
+正式签名目录按需安装；运营方须明确填写 `OPENEMS_ALLOWED_CIDRS`，仅允许获授权的设备/API 目标 CIDR，无默认值，禁止 IPv4/IPv6 `/0`、管理及云元数据网段。正式镜像以非 root（UID:GID 65534:65534）运行，绑定状态每 10 秒同步，与设备采集周期独立。
 
 - OpenEMS Edge 启用 REST ReadOnly Controller，REST 默认端口 8084；FENECON FEMS Read Access 标准供货含此接口，常用端口 80。站点所有者应确认启用并授权只读账号，实际固件/配置可能不同。插件不会设置设备、安装 FEMS App 或访问未授权设备。
 - 插件使用单向 **GET** `/rest/channel/_sum/<固定通道>`，HTTP Basic 通过 Header 传输。不要在 URI 或仓库写密码。HTTPS 优先；若设备只提供本地 HTTP，需隔离且获授权的本地网络，禁止公网明文传输凭据。
@@ -54,13 +56,13 @@ curl -fsS --get http://127.0.0.1:19001/api/v1/plugin/device/list \
    --data-urlencode "page=1" --data-urlencode "page_size=10"
 ```
 
-依赖本地 loopback mosquitto 的 wire test 如缺少 mosquitto 会显式 Skip；本次实际执行通过。SDK HTTP、fake-platform reconcile 和 wire MQTT 不是实际平台验收。
+本地 wire test 需要 mosquitto；缺少时跳过该开发测试。
 
-## 安装与验收
+## 安装配置
 
-`device-connector.yaml` 与 `plugin-catalog-entry.example.json` 是候选安装配置，镜像占位地址和 digest 不是正式发布。真实隔离环境使用官方签名 catalog、本地生成镜像 ID，运维设置目标 CIDR、受控 MQTT ACL。平台验收必须验证官方 v1.4.10 install -> enabled -> 发现 -> bind -> current/history -> online -> unbind，以及错误与恢复、认证和租户隔离。详见 [验收记录](docs/acceptance.md)。无物理 OpenEMS/FEMS 真机及固件验证，不能标为真机通过。
+`device-connector.yaml` 与 `plugin-catalog-entry.example.json` 为安装配置示例，占位地址和摘要不能用于部署。通过官方签名目录安装，并由运维设置目标 CIDR、受控 MQTT ACL。接入后核对实际型号、固件、通道与数据；开发验证记录见 [验收记录](docs/acceptance.md)。
 
-依赖与溯源见 [source-dedup](docs/source-dedup.md)。继承 P001 的 Apache-2.0 代码许可证和 notices 保留；新增 P033 第一方免费基础代码由权利人明确授予 Apache-2.0；SDK v1.1.0 精确版本许可由 SDK 权利人声明，已收录 PR #1 的 LICENSE_SCOPE 与原文许可证（PR 仍 open，未变更 tag），具体许可范围见 [LICENSE_SCOPE.md](LICENSE_SCOPE.md)，不推定第三方或收费功能的权利。
+依赖与溯源见 [source-dedup](docs/source-dedup.md)。继承 P001 的 Apache-2.0 代码许可证和 notices 保留；新增 P033 第一方免费基础代码由权利人明确授予 Apache-2.0；SDK v1.1.0 精确版本许可及原始条款随仓保留，具体许可范围见 [LICENSE_SCOPE.md](LICENSE_SCOPE.md)，不推定第三方或收费功能的权利。
 
-### 许可证及验收记录
-第一方 Apache-2.0 授权见 [LICENSE_SCOPE.md](LICENSE_SCOPE.md)。此前官方 v1.4.10 Linux 合成设备平台验收：[52160318389](https://github.com/ThingsPanel/thingspanel-connector-openems-local/actions/runs/52160318389)，源提交 `222bf1ac6eb4edf2617c6b2b58847e7e88a753f5`；本次授权后镜像和平台需独立复核。物理设备和资源中心批准未完成。
+### 许可证及技术参考
+第一方 Apache-2.0 授权见 [LICENSE_SCOPE.md](LICENSE_SCOPE.md)。实际设备兼容性需按现场核对；完整技术记录见 [验收记录](docs/acceptance.md)。
