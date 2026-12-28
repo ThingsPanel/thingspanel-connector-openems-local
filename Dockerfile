@@ -11,8 +11,8 @@ RUN apk add --no-cache ca-certificates && test "$(id -u nobody)" = 65534 && test
 COPY --from=build /out/app /app
 COPY LICENSE LICENSE_SCOPE.md NOTICE /licenses/
 COPY licenses/ /licenses/third-party/
-COPY --from=build /usr/local/go/LICENSE /licenses/third-party/go-stdlib-LICENSE.txt
-COPY --from=build /usr/local/go/PATENTS /licenses/third-party/go-stdlib-PATENTS.txt
+COPY --from=build /usr/local/go/LICENSE /licenses/third-party/go-build-toolchain-LICENSE.txt
+COPY --from=build /usr/local/go/PATENTS /licenses/third-party/go-build-toolchain-PATENTS.txt
 USER 65534:65534
 EXPOSE 9001 18081
 ENTRYPOINT ["/app"]

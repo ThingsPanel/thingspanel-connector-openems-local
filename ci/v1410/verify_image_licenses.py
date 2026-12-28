@@ -27,7 +27,7 @@ for arch,m in manifest['platforms'].items():
   else:f=prefix+('first-party/' if pid=='P059' else '')+x
   b,uid,gid,mode=files[f]; assert b==data and uid==gid==0 and mode&4, f
  for x in ['LICENSE','PATENTS']:
-  f=prefix+('third-party/' if pid in ('P033','P042') else '')+('go-toolchain-' if pid=='P062' else 'go-build-toolchain-' if pid in ('P059','P037') else 'go-stdlib-')+x+'.txt'
+  f=prefix+('third-party/' if pid in ('P033','P042') else '')+('go-toolchain-' if pid=='P062' else 'go-build-toolchain-' if pid in ('P059','P037','P033') else 'go-stdlib-')+x+'.txt'
   assert files[f][0] and files[f][1:3]==(0,0), f
  proof[arch]={"manifest":m['manifest_id'],"config":m['image_id'],"archive_sha256":m['image_archive_sha256'],"license_files":{k:{"sha256":sha(b),"uid":u,"gid":g,"mode":oct(o)} for k,(b,u,g,o) in sorted(files.items())}}
  print('PASS exact image Apache and original third-party license bytes linux/'+arch)
